@@ -3,17 +3,15 @@
 > **Public** / 🏠 **RAG도 락이다!!**
 
 # 🏪 동성로 창업지원 챗봇
-<!-- 프로젝트 대표 이미지 추가해야함 -->
 <div align="center">
   <img src="./ops/images/Screenshot/반응형UI.png" alt="동성로 창업지원 챗봇 메인 화면" width="800"/>
   
-  <!-- 배지들, 최종이후에 올릴예정-->
   [![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://python.org)
   [![React](https://img.shields.io/badge/react-18.0+-blue.svg)](https://reactjs.org)
   [![FastAPI](https://img.shields.io/badge/FastAPI-0.68+-green.svg)](https://fastapi.tiangolo.com)
   
-**🚀 [Live Demo](https://dgu-chat-bot.netlify.app/)** |
-**🪞 [GitHub Pages Mirror](https://lxnx-hn.github.io/chatbot-with-kt-dgucenter/)**
+**🎬 [시연 영상](./ops/presentations/시연영상.mp4)** |
+**🪞 [GitHub Pages Mirror](https://lxnx-hn.github.io/chatbot-with-kt-dgucenter/)** (백엔드 종료, 화면만 확인 가능)
 **📖 [Documentation Wiki](https://github.com/LxNx-Hn/chatbot-with-kt-dgucenter/wiki/%EC%9C%84%ED%82%A4%E2%80%90%EB%AC%B8%EC%84%9C%EB%AA%A8%EC%9D%8C)**
 </div>
 
@@ -95,24 +93,24 @@ chatbot-with-kt-dgucenter/
     ├── backend/
     │   ├── Dockerfile          # 백엔드 도커파일
     │   ├── config/
-    │   │   ├── __init__.py
+    │   │   ├── init.py
     │   │   ├── constants.py    # 카테고리 상수, 모델명
     │   │   └── settings.py     # API 키 불러오기, API URL, DB 경로
     │   ├── data/
     │   │   ├── final_data.csv  # 사업장 데이터
     │   │   └── master_summary_final.csv # 창업률 통계
     │   ├── models/
-    │   │   ├── __init__.py
+    │   │   ├── init.py
     │   │   ├── embedding_model.py # ko-sroberta 임베딩
     │   │   └── llm_model.py    # Midm-2.0-Mini LLM
     │   ├── services/
-    │   │   ├── __init__.py
+    │   │   ├── init.py
     │   │   ├── labeling.py     # 질문 카테고리 라벨링
     │   │   ├── policy_service.py # 정책 정보 검색
     │   │   ├── startup_service.py # 창업 데이터 분석
     │   │   └── trend_service.py # 트렌드 분석
     │   ├── utils/
-    │   │   ├── __init__.py
+    │   │   ├── init.py
     │   │   └── text_processor.py # CSV→텍스트 변환, 동의어/유의어 사전
     │   ├── main.py             # FastAPI 서버
     │   ├── rag_llm.py          # 호환성 레이어
@@ -199,7 +197,6 @@ chatbot-with-kt-dgucenter/
 ### 🎯 업종별 창업 현황 분석
 - 동성로 지역 업종별 창업률 통계 제공
 - 사업장 데이터 기반 경쟁 분석
-- 임대료 및 입지 정보 분석
 
 ### 🤖 RAG 기반 자연어 대화
 - ko-sroberta 임베딩을 통한 의미적 문서 검색
@@ -213,12 +210,11 @@ chatbot-with-kt-dgucenter/
 
 ### 📊 데이터랩  API기반 트렌드 분석
 - 데이터 실시간 분석 및 통계수치 제공
-- 창업 트렌드 예측 및 인사이트 제공
+- 검색량 추이 기반 창업 트렌드 정보 제공
 
 ### 🔍 분류모델을 통한 답변 최적화
-- Midm-2.0-Mini LLM 하이퍼 파라미터 튜닝을 통한 분류모델 구현
-- 분류결과에 따라 적절한 DB로의 연결을 통한 검색 시간 최소화
-- 성능지표 Accuracy : 97.14 , Recall : 97.94 , Precision : 98.07 , F-1 Score : 97.60 확보
+- Midm-2.0-Mini가 A~D 한 글자로 답하게 하는 프롬프트 분류모델 구현
+- 분류결과에 따라 질문에 맞는 데이터로 연결
 
 
 ### 💬 사용자 친화적 인터페이스
@@ -378,8 +374,8 @@ GitHub Actions 기반의 완전 자동화된 빌드 및 배포 시스템을 구�
 
 ### 🔗 배포된 서비스 및 이미지
 
-- **🌐 프론트엔드**: [Netlify 서비스](https://dgu-chat-bot.netlify.app/)
-- **🪞 정적 미러**: [GitHub Pages](https://lxnx-hn.github.io/chatbot-with-kt-dgucenter/)
+- **🌐 프론트엔드**: [Netlify 서비스](https://dgu-chat-bot.netlify.app/) (2026.07 시연 후 백엔드 종료, 화면만 확인 가능)
+- **🪞 정적 미러**: [GitHub Pages](https://lxnx-hn.github.io/chatbot-with-kt-dgucenter/) (백엔드 미연결)
 - **⚙️ 백엔드 API**: GCP Cloud Run 서비스 URL은 배포 워크플로우 실행 후 출력됩니다.
 - **🐳 Docker 이미지**: Google Artifact Registry의 `dgu-chatbot/dgu-nim-gateway` 저장소에 저장됩니다.
 
@@ -443,6 +439,7 @@ GitHub Actions 기반의 완전 자동화된 빌드 및 배포 시스템을 구�
 
 ### 주요 성과
 - **RAG 시스템 도입**: 임베딩 모델 기반 검색 증강 생성 구조 설계 및 구현
+- **분류 출력 방식 검토**: 생성 초반 단계에서 라벨을 정하는 방식으로 선택지 로짓 합산, 최고 로짓 선택, 생성된 A~D 글자 읽기를 검토하고, POC 기준을 가장 간단하게 통과한 글자 읽기 방식 채택
 - **전체 아키텍처 구축**: 프론트엔드-백엔드 연결 및 시스템 전반 설계
 - **CI/CD 파이프라인 구축**: GitHub Actions를 통한 자동화된 배포 시스템 구현
 - **컨테이너화 및 배포**: Docker 환경 구성과 Netlify, Runpod 배포 인프라 구축
@@ -545,7 +542,7 @@ GitHub Actions 기반의 완전 자동화된 빌드 및 배포 시스템을 구�
 - **임베딩모듈 구현**
 
 ### 주요 성과
-- **분류 모델 하이퍼 파라미터 튜닝** : 하이퍼파라미터, 프롬포트 미세조정을 통해 정확도 14%향상, F-1 Score 8%향상
+- **분류 모델 하이퍼 파라미터 튜닝** : 하이퍼파라미터, 프롬포트 미세조정
 - **데이터 전처리를 통한 임베딩시스템 구현** : 데이터 가공 및 키워드 추출을 통한 임베딩 효율 향상 및 답변 일관성 유지
 - **키워드 추출모델 제작** : 질문에서 키워드를 추출할수있는 모델 제작 및 프롬포트 엔지니어링
 - **핵심기능별 임베딩 로직 구체화** : 3가지 핵심기능별 맞춤형 데이터 전처리 기능 개발
